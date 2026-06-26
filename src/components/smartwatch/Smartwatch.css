@@ -1,0 +1,63 @@
+/* src/components/smartwatch/Smartwatch.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+.smartwatch-wrapper {
+  /* Design Tokens */
+  --bg-base: #0e0e14; --bg-surface: #1a1a24; --bg-elevated: #242430; --bg-hover: #2c2c3a; --bg-preview: #08080c;
+  --color-primary: #7BA3D9; --color-primary-dim: #2A3A52; --color-primary-muted: #1E2A3D;
+  --color-normal: #7ABFA0; --color-normal-dim: #1E2E28; --color-warning: #D4A574; --color-warning-dim: #2E2820; --color-critical: #C47A75; --color-critical-dim: #2E2020;
+  --text-primary: #E4E2EC; --text-secondary: #8884A0; --text-muted: #5C586E; --text-inverse: #0e0e14;
+  --border-color: #2A2A38; --divider: #222232;
+  --watch-size: 300px; /* Scaled down slightly to fit dashboard */
+  --safe-area: 260px;
+  --bezel-width: 8px;
+  --transition-fast: 200ms ease; --transition-normal: 300ms ease;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-pill: 50px;
+  
+  font-family: 'Inter', sans-serif;
+  color: var(--text-primary);
+  display: flex; align-items: center; justify-content: center; gap: 40px; padding: 20px;
+}
+
+.watch-assembly { position: relative; flex-shrink: 0; transform: scale(0.9); }
+.watch-band { position: absolute; left: 50%; transform: translateX(-50%); width: 100px; height: 80px; background: #1a1a1e; border-radius: 4px; }
+.watch-band--top { top: -60px; border-radius: 20px 20px 4px 4px; background: linear-gradient(180deg, #222226 0%, #1a1a1e 100%); }
+.watch-band--bottom { bottom: -60px; border-radius: 4px 4px 20px 20px; background: linear-gradient(0deg, #222226 0%, #1a1a1e 100%); }
+
+.watch-bezel {
+  width: calc(var(--watch-size) + var(--bezel-width) * 2); height: calc(var(--watch-size) + var(--bezel-width) * 2);
+  background: #1c1c22; border-radius: 50%; padding: var(--bezel-width); position: relative; z-index: 2; border: 1px solid #2a2a30;
+}
+.watch-crown { position: absolute; right: -12px; top: 50%; transform: translateY(-50%); width: 8px; height: 35px; background: #2a2a30; border-radius: 3px; z-index: 3; cursor: pointer;}
+.watch-screen { width: var(--watch-size); height: var(--watch-size); border-radius: 50%; background: var(--bg-base); overflow: hidden; position: relative; user-select: none; }
+
+.screen { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; position: absolute; top: 0; left: 0; }
+.screen-content { width: var(--safe-area); max-width: var(--safe-area); padding: 40px 15px 30px; display: flex; flex-direction: column; align-items: center; height: 100%; overflow-y: auto; scrollbar-width: none; }
+.screen-content::-webkit-scrollbar { display: none; }
+
+/* Animations */
+.fade-in { animation: fadeIn 200ms ease forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(196, 122, 117, 0.4); } 70% { box-shadow: 0 0 0 20px rgba(196, 122, 117, 0); } 100% { box-shadow: 0 0 0 0 rgba(196, 122, 117, 0); } }
+
+.screen-header { font-size: 13px; font-weight: 600; margin-bottom: 12px; width: 100%; text-align: center; }
+.screen-back-btn { position: absolute; top: 25px; left: 25px; width: 30px; height: 30px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-secondary); z-index: 10; }
+
+/* Home */
+.home-time { font-size: 54px; font-weight: 300; letter-spacing: -2px; line-height: 1; margin-top: 20px;}
+.home-date { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+.home-hr { display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: var(--bg-surface); border-radius: var(--radius-pill); border: 1px solid var(--border-color); margin-top: 15px; }
+
+/* Grid Hints */
+.grid-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.nav-btn { background: var(--bg-surface); border: 1px solid var(--border-color); padding: 8px; border-radius: 6px; color: var(--text-secondary); font-size: 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;}
+.nav-btn.active { background: var(--color-primary-muted); border-color: var(--color-primary); color: var(--text-primary); }
+
+/* Vitals & Appts */
+.vitals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.vital-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 10px; text-align: center;}
+.vital-card-value { font-size: 18px; font-weight: 700; color: white;}
+.vital-card-label { font-size: 9px; color: var(--text-secondary); }
+
+.appointment-card { background: var(--bg-surface); border-left: 3px solid var(--color-primary); border-radius: 8px; padding: 10px; margin-bottom: 6px; width: 100%; text-align: left;}
+.appointment-doctor { font-size: 12px; font-weight: 600; color: white;}

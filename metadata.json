@@ -1,0 +1,6 @@
+{
+  "name": "VoiceMed",
+  "description": "A modern health platform website with dark and light mode, featuring AI-powered medical system interactions and secure record access.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
